@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart University Guide</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:url("https://i.ibb.co/tPFTkfZt/IMG-20260505-WA0027.jpg");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+/* ثابت لكل الصفحات */
+.page{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:rgba(0,0,0,0.6);
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-size:38px;
+}
+
+/* buttons */
+button{
+    margin:10px;
+    padding:18px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:18px;
+
+    background:rgba(0,140,255,0.25);
+    backdrop-filter:blur(10px);
+
+    color:white;
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 0 #1e3a8a,
+        0 15px 30px rgba(0,0,0,0.5),
+        0 0 20px rgba(0,160,255,0.4);
+
+    transition:0.2s;
+}
+
+.vip{
+    font-size:22px;
+    padding:22px 50px;
+    background:rgba(255,255,255,0.15);
+    border:2px solid rgba(255,255,255,0.4);
+    box-shadow:
+        0 10px 0 #0f172a,
+        0 20px 40px rgba(0,0,0,0.6),
+        0 0 30px rgba(255,255,255,0.2);
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+button:active{
+    transform:translateY(4px);
+}
+
+.lang-box{
+    position:absolute;
+    top:15px;
+    right:15px;
+}
+
+.buttons-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.menu-row{
+    display:flex;
+    gap:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+let lang = "en";
+
+const text = {
+    en:{
+        main:"Main Menu",
+        back:"Back",
+        colleges:"Colleges",
+        smart:"Smart University",
+        welcome:"Welcome to Smart University Guide ",
+        enter:"Enter",
+        ai:"AI"
+    },
+    ar:{
+        main:"القائمة",
+        back:"رجوع",
+        colleges:"الكليات",
+        smart:"الجامعة الذكية",
+        welcome:"مرحبا بك في الدليل الذكي للجامعة",
+        enter:"دخول",
+        ai:"AI"
+    }
+};
+
+const colleges = {
+"تكنولوجيا العلوم الصحية":[
+    "تكنولوجيا تركيبات الأسنان",
+    "تكنولوجيا الإنتاج الدوائي",
+    "تكنولوجيا الرعاية الصحية",
+    "IT Health"
+],
+
+"تكنولوجيا الصناعية والطاقة":[
+    "تكنولوجيا المعلومات",
+    "تكنولوجيا الصناعات الغذائية",
+    "تكنولوجيا السكك الحديدية",
+    "تكنولوجيا تشغيل وصيانة ماكينات الغزل والنسيج",
+    "تكنولوجيا الجرارات والمعدات الزراعية"
+]
+};
+
+/* WELCOME */
+function welcome(){
+document.getElementById("app").innerHTML = `
+<div class="page">
+
+<h1>${text[lang].welcome}</h1>
+<p>Smart University Guide</p>
+
+<button onclick="home()">${text[lang].enter}</button>
+
+</div>`;
+}
+
+/* HOME */
+function home(){
+document.getElementById("app").innerHTML = `
+<div class="page">
+
+<div class="lang-box">
+<button onclick="setLang('ar')">AR</button>
+<button onclick="setLang('en')">EN</button>
+</div>
+
+<h1>${text[lang].smart}</h1>
+
+<button class="vip" onclick="showColleges()">
+${text[lang].colleges}
+</button>
+
+<button class="vip" onclick="mainMenu()">
+${text[lang].main}
+</button>
+
+</div>`;
+}
+
+/* MAIN */
+function mainMenu(){
+document.getElementById("app").innerHTML = `
+<div class="page">
+
+<h1>${text[lang].main}</h1>
+
+<div class="menu-row">
+
+<button onclick="showColleges()">${text[lang].colleges}</button>
+<button onclick="showAI()">${text[lang].ai}</button>
+<button onclick="alert('3D Coming Soon')">3D</button>
+
+</div>
+
+<button onclick="home()">${text[lang].back}</button>
+
+</div>`;
+}
+
+/* COLLEGES */
+function showColleges(){
+
+let keys = Object.keys(colleges);
+
+document.getElementById("app").innerHTML = `
+<div class="page">
+
+<h1>${text[lang].colleges}</h1>
+
+<div class="buttons-grid">
+${keys.map(c=>`
+<button onclick="openCollege('${c}')">${c}</button>
+`).join("")}
+</div>
+
+<button onclick="mainMenu()">${text[lang].back}</button>
+
+</div>`;
+}
+
+/* COLLEGE */
+function openCollege(name){
+
+document.getElementById("app").innerHTML = `
+<div class="page">
+
+<h1>${name}</h1>
+
+<div class="buttons-grid">
+${colleges[name].map(d=>`
+<button onclick="showDept('${d}')">${d}</button>
+`).join("")}
+</div>
+
+<button onclick="showColleges()">${text[lang].back}</button>
+
+</div>`;
+}
+
+/* DEPT */
+function showDept(name){
+
+document.getElementById("app").innerHTML = `
+<div class="page">
+
+<h1>${name}</h1>
+<p>تفاصيل ${name} سيتم إضافتها لاحقاً</p>
+
+<button onclick="showColleges()">${text[lang].back}</button>
+
+</div>`;
+}
+
+/* AI */
+function showAI(){
+
+document.getElementById("app").innerHTML = `
+<div class="page">
+
+<h1>AI</h1>
+
+<input id="q" placeholder="Ask..." style="padding:15px;border-radius:10px;width:300px;">
+
+<br><br>
+
+<button onclick="answer()">Send</button>
+
+<p id="res"></p>
+
+<button onclick="mainMenu()">${text[lang].back}</button>
+
+</div>`;
+}
+
+function answer(){
+let q = document.getElementById("q").value;
+document.getElementById("res").innerText = "AI: " + q;
+}
+
+/* LANG */
+function setLang(l){
+lang = l;
+welcome();
+}
+
+/* START */
+welcome();
+
+</script>
+
+</body>
+</html>
